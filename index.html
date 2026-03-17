@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Info — Know Your Client Before They Sit Down</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:        #1B38B8;
+  --blue-dark:   #122990;
+  --blue-darker: #0D1F72;
+  --blue-light:  #2D4FCC;
+  --blue-pale:   #EEF1FC;
+  --blue-wash:   #F5F7FE;
+  --blue-mid:    #3B5FE0;
+  --white:       #FFFFFF;
+  --off-white:   #FAFBFF;
+  --charcoal:    #0F172A;
+  --slate:       #334155;
+  --muted:       #4A5568;
+  --light:       #94A3B8;
+  --border:      rgba(27,56,184,0.12);
+  --border-soft: rgba(27,56,184,0.07);
+  --shadow:      0 4px 24px rgba(27,56,184,0.08);
+  --shadow-lg:   0 20px 60px rgba(27,56,184,0.14);
+  --shadow-xl:   0 32px 80px rgba(27,56,184,0.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Jost',sans-serif;background:var(--white);color:var(--charcoal);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+
+/* ── TYPOGRAPHY ── */
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;line-height:1.08;letter-spacing:-0.02em;}
+.serif{font-family:'Cormorant Garamond',serif;}
+.label{font-family:'Jost',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--blue);}
+
+/* ── LAYOUT ── */
+.container{max-width:1200px;margin:0 auto;padding:0 40px;}
+.container-wide{max-width:1400px;margin:0 auto;padding:0 40px;}
+@media(max-width:640px){.container,.container-wide{padding:0 20px;}}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;max-width:1400px;margin:0 auto;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;color:var(--charcoal);text-decoration:none;letter-spacing:0.02em;}
+.logo span{color:var(--blue);}
+.nav-links{display:flex;align-items:center;gap:8px;list-style:none;}
+.nav-links a{font-size:0.82rem;font-weight:400;letter-spacing:0.03em;color:var(--slate);text-decoration:none;padding:8px 14px;border-radius:6px;transition:all 0.2s;}
+.nav-links a:hover{color:var(--blue);background:var(--blue-pale);}
+.nav-links a.active{color:var(--blue);}
+.btn-nav{background:var(--blue)!important;color:var(--white)!important;padding:9px 22px!important;border-radius:6px!important;font-weight:500!important;transition:all 0.2s!important;}
+.btn-nav:hover{background:var(--blue-dark)!important;transform:translateY(-1px);box-shadow:0 4px 16px rgba(27,56,184,0.3)!important;}
+.nav-mobile-btn{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--white);padding:16px 20px 24px;border-bottom:1px solid var(--border);gap:4px;box-shadow:var(--shadow-lg);}
+  .nav-links.open a{padding:12px 16px;border-radius:8px;}
+  .nav-mobile-btn{display:block;}
+}
+@media(max-width:640px){.nav-inner{padding:0 20px;}}
+
+/* ── BUTTONS ── */
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:var(--white);padding:14px 30px;border-radius:6px;font-size:0.82rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;transition:all 0.25s;border:2px solid var(--blue);}
+.btn-primary:hover{background:var(--blue-dark);border-color:var(--blue-dark);transform:translateY(-2px);box-shadow:0 8px 28px rgba(27,56,184,0.3);}
+.btn-primary svg{transition:transform 0.2s;}
+.btn-primary:hover svg{transform:translateX(3px);}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--blue);padding:14px 30px;border-radius:6px;font-size:0.82rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;border:2px solid var(--blue);transition:all 0.25s;}
+.btn-outline:hover{background:var(--blue-pale);transform:translateY(-2px);}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;color:var(--slate);font-size:0.82rem;font-weight:500;letter-spacing:0.04em;text-decoration:none;border-bottom:1.5px solid rgba(100,116,139,0.3);padding-bottom:2px;transition:all 0.2s;}
+.btn-ghost:hover{color:var(--blue);border-color:var(--blue);}
+.btn-white{display:inline-flex;align-items:center;gap:10px;background:var(--white);color:var(--blue);padding:14px 30px;border-radius:6px;font-size:0.82rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;transition:all 0.25s;border:2px solid var(--white);}
+.btn-white:hover{background:var(--blue-pale);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,0.15);}
+.btn-white-outline{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--white);padding:14px 30px;border-radius:6px;font-size:0.82rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;border:2px solid rgba(255,255,255,0.5);transition:all 0.25s;}
+.btn-white-outline:hover{background:rgba(255,255,255,0.1);border-color:var(--white);}
+
+/* ── SECTION HEADERS ── */
+.section-header{text-align:center;margin-bottom:80px;}
+.section-header h2{font-size:clamp(3.8rem,6vw,6.5rem);font-weight:300;margin:16px 0 24px;line-height:1.05;}
+.section-header p{font-size:1.1rem;color:var(--muted);line-height:1.8;font-weight:300;max-width:620px;margin:0 auto;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes shimmer{0%{background-position:200% center;}100%{background-position:-200% center;}}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity 0.75s ease,transform 0.75s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.stagger-1{transition-delay:0.1s;}
+.stagger-2{transition-delay:0.2s;}
+.stagger-3{transition-delay:0.3s;}
+
+/* ── FOOTER ── */
+footer{background:var(--charcoal);padding:72px 0 40px;color:rgba(255,255,255,0.55);}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px;}
+.footer-brand .logo{display:block;color:var(--white);margin-bottom:16px;}
+.footer-brand p{font-size:0.84rem;line-height:1.7;font-weight:300;max-width:280px;}
+.footer-col h4{font-family:'Jost',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:20px;}
+.footer-col a{display:block;font-size:0.84rem;font-weight:300;color:rgba(255,255,255,0.55);text-decoration:none;margin-bottom:12px;transition:color 0.2s;}
+.footer-col a:hover{color:var(--white);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:32px;border-top:1px solid rgba(255,255,255,0.08);font-size:0.75rem;font-weight:300;flex-wrap:wrap;gap:12px;}
+.footer-bottom a{color:inherit;text-decoration:none;}
+.footer-bottom a:hover{color:var(--white);}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){.footer-grid{grid-template-columns:1fr;}}
+
+/* ──────────────────────────────────────────────
+   HOMEPAGE STYLES
+────────────────────────────────────────────── */
+
+/* HERO */
+.hero{min-height:100vh;background:var(--white);display:flex;flex-direction:column;justify-content:center;padding-top:68px;overflow:hidden;position:relative;}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.hero-bg::before{content:'';position:absolute;top:-20%;right:-10%;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(27,56,184,0.07) 0%,transparent 70%);}
+.hero-bg::after{content:'';position:absolute;bottom:-10%;left:-5%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(59,95,224,0.05) 0%,transparent 70%);}
+.hero-grid-line{position:absolute;top:0;right:28%;width:1px;height:100%;background:linear-gradient(to bottom,transparent,var(--border) 20%,var(--border) 80%,transparent);}
+
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;min-height:calc(100vh - 68px);padding:60px 40px;max-width:1400px;margin:0 auto;position:relative;z-index:2;}
+.hero-text{animation:fadeUp 0.9s cubic-bezier(.22,.68,0,1.2) both;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:12px;margin-bottom:32px;}
+.hero-eyebrow-line{width:36px;height:2px;background:var(--blue);}
+.hero h1{font-size:clamp(3.2rem,6vw,5.6rem);font-weight:300;line-height:1.06;letter-spacing:-0.02em;margin-bottom:28px;color:var(--charcoal);}
+.hero h1 em{font-style:italic;color:var(--blue);}
+.hero h1 strong{font-weight:500;}
+.hero-sub{font-size:1.1rem;line-height:1.75;color:var(--muted);font-weight:300;max-width:460px;margin-bottom:48px;}
+.hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.hero-stats{display:flex;gap:32px;margin-top:52px;padding-top:36px;border-top:1px solid var(--border);}
+.hero-stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;color:var(--blue);line-height:1;}
+.hero-stat-label{font-size:0.72rem;color:var(--muted);margin-top:4px;font-weight:300;}
+.hero-mockup{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;animation:fadeUp 0.9s 0.2s cubic-bezier(.22,.68,0,1.2) both;}
+
+/* MOCKUP CARD */
+.mockup-card{width:100%;max-width:520px;background:var(--white);border-radius:20px;box-shadow:var(--shadow-xl),0 0 0 1px var(--border);overflow:hidden;animation:float 7s ease-in-out infinite;}
+.mc-header{background:var(--blue);padding:16px 20px;display:flex;align-items:center;gap:12px;}
+.mc-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.3);}
+.mc-title{font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:500;color:rgba(255,255,255,0.9);letter-spacing:0.08em;text-transform:uppercase;margin-left:auto;}
+.mc-body{padding:22px;}
+.mc-client-row{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.mc-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--blue-pale),#d0d9f8);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;color:var(--blue);flex-shrink:0;}
+.mc-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;color:var(--charcoal);}
+.mc-meta{font-size:0.72rem;color:var(--muted);margin-top:2px;}
+.mc-badge{background:var(--blue-pale);color:var(--blue);font-size:0.62rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-left:auto;}
+.mc-divider{height:1px;background:var(--border);margin:14px 0;}
+.mc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.mc-tag{background:var(--off-white);border:1px solid var(--border);border-radius:20px;font-size:0.68rem;color:var(--slate);padding:4px 11px;}
+.mc-note{font-size:0.76rem;color:var(--muted);line-height:1.55;padding:11px 13px;background:var(--blue-wash);border-radius:8px;border-left:2.5px solid var(--blue);margin-bottom:14px;}
+.mc-ups-row{display:flex;gap:10px;margin-bottom:12px;}
+.mc-ups{flex:1;background:var(--blue);border-radius:10px;padding:12px;}
+.mc-ups-label{font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.65);margin-bottom:4px;}
+.mc-ups-title{font-family:'Cormorant Garamond',serif;font-size:0.95rem;font-weight:400;color:var(--white);}
+.mc-ups-sub{font-size:0.64rem;color:rgba(255,255,255,0.6);margin-top:2px;}
+.mc-stats{display:flex;gap:8px;}
+.mc-stat{flex:1;background:var(--blue-wash);border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center;}
+.mc-stat-num{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--blue);}
+.mc-stat-lbl{font-size:0.6rem;color:var(--muted);}
+
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:60px;text-align:center;padding:60px 40px;}
+  .hero-eyebrow{justify-content:center;}
+  .hero-sub{max-width:100%;}
+  .hero-actions{justify-content:center;}
+  .hero-stats{justify-content:center;}
+  .hero-mockup{max-width:500px;margin:0 auto;}
+}
+@media(max-width:640px){
+  .hero-inner{padding:40px 20px;}
+  .hero h1{font-size:clamp(2.5rem,8vw,3.5rem);}
+  .mc-ups-row{flex-direction:column;}
+}
+
+/* TRUST */
+.trust{background:var(--blue-wash);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:40px 0;}
+.trust-inner{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;}
+.trust-lbl{font-size:0.68rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--light);}
+.trust-logos{display:flex;align-items:center;gap:48px;flex-wrap:wrap;justify-content:center;}
+.trust-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--light);letter-spacing:0.05em;transition:color 0.2s;cursor:default;}
+.trust-logo:hover{color:var(--muted);}
+@media(max-width:640px){.trust-logos{gap:24px;}}
+
+/* PROBLEM */
+.problem{padding:130px 0;background:var(--white);}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border:1px solid var(--border);border-radius:20px;overflow:hidden;}
+.problem-card{background:var(--white);padding:44px 38px;transition:background 0.25s;}
+.problem-card:hover{background:var(--blue-wash);}
+.problem-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:#A8BAD4;line-height:1;margin-bottom:20px;}
+.problem-card h3{font-size:1.4rem;font-weight:400;color:var(--charcoal);margin-bottom:10px;}
+.problem-card p{font-size:0.85rem;color:var(--muted);line-height:1.7;font-weight:300;}
+@media(max-width:900px){.problem-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.problem-grid{grid-template-columns:1fr;}}
+
+/* SOLUTION */
+.solution{padding:130px 0;background:var(--blue);overflow:hidden;}
+.solution .section-header h2{color:var(--white);}
+.solution .section-header p{color:rgba(255,255,255,0.6);}
+.solution .label{color:rgba(255,255,255,0.7);}
+.solution-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.sol-steps{display:flex;flex-direction:column;}
+.sol-step{display:flex;gap:24px;padding:30px 0;border-bottom:1px solid rgba(255,255,255,0.1);transition:all 0.2s;}
+.sol-step:first-child{padding-top:0;}
+.sol-step:last-child{border-bottom:none;padding-bottom:0;}
+.sol-num{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:400;color:rgba(255,255,255,0.4);width:28px;flex-shrink:0;padding-top:3px;}
+.sol-step h3{font-size:1.3rem;font-weight:400;color:var(--white);margin-bottom:10px;}
+.sol-step p{font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;font-weight:300;}
+.sol-mockup{background:var(--white);border-radius:18px;padding:26px;box-shadow:0 40px 80px rgba(0,0,0,0.3);}
+.sol-brief-title{font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;}
+.sol-brief-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;color:var(--charcoal);margin-bottom:4px;}
+.sol-brief-meta{font-size:0.7rem;color:var(--muted);margin-bottom:16px;}
+.sol-block{background:var(--blue-wash);border-radius:10px;padding:13px 15px;margin-bottom:10px;}
+.sol-block-lbl{font-size:0.6rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;}
+.sol-block-txt{font-size:0.78rem;color:var(--slate);line-height:1.55;}
+.sol-highlight{background:var(--blue);border-radius:10px;padding:13px 15px;margin-bottom:0;}
+.sol-highlight .sol-block-lbl{color:rgba(255,255,255,0.7);}
+.sol-highlight .sol-block-txt{color:var(--white);}
+@media(max-width:900px){.solution-grid{grid-template-columns:1fr;gap:56px;}}
+
+/* HOW IT WORKS */
+.how{padding:130px 0;background:var(--blue-wash);}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:80px;}
+.timeline::before{content:'';position:absolute;top:40px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(to right,transparent,var(--blue-pale),var(--blue),var(--blue),var(--blue-pale),transparent);}
+.tl-step{padding:0 20px;text-align:center;}
+.tl-dot{width:80px;height:80px;border-radius:50%;background:var(--white);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 28px;position:relative;z-index:1;box-shadow:var(--shadow);transition:all 0.3s;}
+.tl-step:hover .tl-dot{background:var(--blue);border-color:var(--blue);box-shadow:0 8px 28px rgba(27,56,184,0.3);}
+.tl-dot svg{transition:all 0.3s;}
+.tl-step:hover .tl-dot svg{stroke:var(--white);}
+.tl-num{font-size:0.65rem;font-weight:600;letter-spacing:0.14em;color:var(--blue);margin-bottom:10px;}
+.tl-step h3{font-size:1.25rem;font-weight:400;color:var(--charcoal);margin-bottom:10px;}
+.tl-step p{font-size:0.82rem;color:var(--muted);line-height:1.65;font-weight:300;}
+@media(max-width:900px){.timeline{grid-template-columns:repeat(2,1fr);}.timeline::before{display:none;}}
+@media(max-width:560px){.timeline{grid-template-columns:1fr;}}
+
+/* FEATURES */
+.features{padding:130px 0;background:var(--white);}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.feat-card{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:40px 36px;transition:all 0.3s;position:relative;overflow:hidden;}
+.feat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--blue-dark),var(--blue-mid));opacity:0;transition:opacity 0.3s;}
+.feat-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px);border-color:transparent;}
+.feat-card:hover::after{opacity:1;}
+.feat-icon{width:52px;height:52px;background:var(--blue-wash);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:26px;}
+.feat-card h3{font-size:1.4rem;font-weight:400;color:var(--charcoal);margin-bottom:12px;}
+.feat-card p{font-size:0.84rem;color:var(--muted);line-height:1.7;font-weight:300;}
+@media(max-width:900px){.features-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.features-grid{grid-template-columns:1fr;}}
+
+/* SHOWCASE */
+.showcase{padding:130px 0;background:var(--blue-wash);}
+.tabs{display:flex;gap:4px;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:5px;margin:0 auto 48px;width:fit-content;}
+.tab{font-family:'Jost',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);background:transparent;border:none;cursor:pointer;padding:11px 22px;border-radius:7px;transition:all 0.2s;}
+.tab.active{background:var(--blue);color:var(--white);box-shadow:0 2px 12px rgba(27,56,184,0.25);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+.showcase-frame{background:var(--white);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-xl);border:1px solid var(--border);max-width:920px;margin:0 auto;}
+.sf-bar{background:var(--blue-darker);padding:13px 20px;display:flex;align-items:center;gap:8px;}
+.sf-circle{width:11px;height:11px;border-radius:50%;}
+.sf-url{flex:1;text-align:center;font-size:0.7rem;color:rgba(255,255,255,0.4);letter-spacing:0.04em;}
+.sf-body{padding:26px;}
+
+/* BENEFITS */
+.benefits{padding:130px 0;background:var(--white);}
+.benefits-inner{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
+.benefits-list{display:flex;flex-direction:column;gap:0;margin-top:48px;}
+.benefit-item{display:flex;gap:20px;padding:28px 0;border-bottom:1px solid var(--border);}
+.benefit-item:last-child{border-bottom:none;}
+.benefit-check{width:32px;height:32px;border-radius:50%;background:var(--blue-pale);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.benefit-txt h4{font-size:1.15rem;font-weight:400;color:var(--charcoal);margin-bottom:6px;}
+.benefit-txt p{font-size:0.84rem;color:var(--muted);line-height:1.65;font-weight:300;}
+.stat-block{background:var(--blue);border-radius:18px;padding:40px;color:var(--white);text-align:center;margin-bottom:16px;}
+.stat-big{font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;line-height:1;color:var(--white);}
+.stat-big span{color:rgba(255,255,255,0.7);}
+.stat-desc{font-size:0.84rem;color:rgba(255,255,255,0.6);margin-top:10px;font-weight:300;line-height:1.5;}
+.stat-pair{display:flex;gap:16px;}
+.stat-sm{flex:1;background:var(--blue-wash);border:1px solid var(--border);border-radius:14px;padding:22px;text-align:center;}
+.stat-sm-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--blue);}
+.stat-sm-num span{color:var(--blue-mid);}
+.stat-sm p{font-size:0.72rem;color:var(--muted);margin-top:4px;font-weight:300;}
+.testimonial{background:var(--off-white);border:1px solid var(--border);border-radius:14px;padding:24px;margin-top:16px;}
+.testimonial p{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:var(--slate);line-height:1.6;font-style:italic;}
+.testimonial cite{display:block;font-family:'Jost',sans-serif;font-size:0.72rem;color:var(--muted);margin-top:12px;font-style:normal;letter-spacing:0.04em;}
+@media(max-width:900px){.benefits-inner{grid-template-columns:1fr;gap:60px;}}
+
+/* AUDIENCE */
+.audience{padding:120px 0;background:var(--blue-darker);overflow:hidden;}
+.audience .section-header h2{color:var(--white);}
+.audience .section-header p{color:rgba(255,255,255,0.55);}
+.audience .label{color:rgba(255,255,255,0.5);}
+.aud-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:56px;}
+.aud-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:5px;padding:14px 26px;font-size:0.86rem;font-weight:300;color:rgba(255,255,255,0.75);letter-spacing:0.03em;transition:all 0.25s;cursor:default;}
+.aud-pill:hover{background:rgba(27,56,184,0.3);border-color:rgba(100,140,255,0.4);color:var(--white);}
+.aud-dot{width:5px;height:5px;border-radius:50%;background:rgba(100,140,255,0.7);}
+
+/* CTA */
+.cta-section{padding:150px 0;background:var(--white);text-align:center;overflow:hidden;}
+.cta-bg{position:absolute;inset:0;pointer-events:none;}
+.cta-bg::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(27,56,184,0.04) 0%,transparent 70%);}
+.cta-inner{position:relative;max-width:700px;margin:0 auto;}
+.cta-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:18rem;font-weight:300;color:rgba(27,56,184,0.04);letter-spacing:-0.05em;white-space:nowrap;pointer-events:none;user-select:none;}
+.cta-inner h2{font-size:clamp(3rem,5.5vw,5rem);font-weight:300;margin:20px 0 24px;position:relative;z-index:1;}
+.cta-inner p{font-size:1.05rem;color:var(--muted);line-height:1.75;font-weight:300;margin-bottom:48px;position:relative;z-index:1;}
+.cta-actions{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;position:relative;z-index:1;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Client<span>Info</span></a>
+    <button class="nav-mobile-btn" onclick="toggleNav()" aria-label="Menu">
+      <svg width="22" height="22" fill="none" stroke="var(--charcoal)" stroke-width="2"><path d="M3 6h16M3 12h16M3 18h16"/></svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="demo.html" class="btn-nav">Book a Demo</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"><div class="hero-grid-line"></div></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="label">Client Intelligence Platform</span>
+      </div>
+      <h1>Know your client<br>before they<br><em>sit down.</em></h1>
+      <p class="hero-sub">Client Info surfaces every client's history, preferences, and upsell opportunities — giving your team the context they need to deliver a more personal, polished experience at every appointment.</p>
+      <div class="hero-actions">
+        <a href="demo.html" class="btn-primary">Book a Demo <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        <a href="how-it-works.html" class="btn-ghost">See how it works</a>
+      </div>
+      <p style="font-size:0.76rem;color:var(--muted);margin-top:16px;letter-spacing:0.02em;">✦ 14-day free trial &nbsp;·&nbsp; No credit card required &nbsp;·&nbsp; Cancel anytime</p>
+      <div class="hero-stats">
+        <div><div class="hero-stat-num">74%</div><div class="hero-stat-label">Rebooking lift</div></div>
+        <div><div class="hero-stat-num">3×</div><div class="hero-stat-label">More upsells</div></div>
+        <div><div class="hero-stat-num">91%</div><div class="hero-stat-label">Staff satisfaction</div></div>
+      </div>
+    </div>
+    <div class="hero-mockup">
+      <div class="mockup-card">
+        <div class="mc-header">
+          <div class="mc-dot"></div><div class="mc-dot"></div><div class="mc-dot"></div>
+          <span class="mc-title">Client Brief</span>
+        </div>
+        <div class="mc-body">
+          <div class="mc-client-row">
+            <div class="mc-avatar">S</div>
+            <div>
+              <div class="mc-name">Sophia Laurent</div>
+              <div class="mc-meta">Balayage · 10:30 AM · Visit #14</div>
+            </div>
+            <div class="mc-badge">VIP</div>
+          </div>
+          <div class="mc-divider"></div>
+          <div class="mc-tags">
+            <span class="mc-tag">Sensitive scalp</span>
+            <span class="mc-tag">Cooler tones</span>
+            <span class="mc-tag">Always on time</span>
+            <span class="mc-tag">Olaplex interest</span>
+          </div>
+          <div class="mc-note">Last visit: loved result, wants 10% lighter. Mentioned gloss treatment in March — bring it up today.</div>
+          <div class="mc-ups-row">
+            <div class="mc-ups">
+              <div class="mc-ups-label">Suggested Upsell</div>
+              <div class="mc-ups-title">Olaplex Add-On</div>
+              <div class="mc-ups-sub">2× expressed interest</div>
+            </div>
+            <div class="mc-ups" style="background:var(--blue-dark);">
+              <div class="mc-ups-label">Rebook</div>
+              <div class="mc-ups-title">8 weeks out</div>
+              <div class="mc-ups-sub">Consistent cadence</div>
+            </div>
+          </div>
+          <div class="mc-divider"></div>
+          <div class="mc-stats">
+            <div class="mc-stat"><div class="mc-stat-num">$2,840</div><div class="mc-stat-lbl">Lifetime value</div></div>
+            <div class="mc-stat"><div class="mc-stat-num">14</div><div class="mc-stat-lbl">Visits</div></div>
+            <div class="mc-stat"><div class="mc-stat-num">97%</div><div class="mc-stat-lbl">Show rate</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="container">
+    <div class="trust-inner">
+      <span class="trust-lbl">Trusted by modern beauty &amp; service businesses</span>
+      <div class="trust-logos">
+        <span class="trust-logo">Luxe Salon Co.</span>
+        <span class="trust-logo">Studio Ēlan</span>
+        <span class="trust-logo">Heliós Med Spa</span>
+        <span class="trust-logo">The Barbery</span>
+        <span class="trust-logo">Maison Glow</span>
+        <span class="trust-logo">Reverie Spa</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="label">The Challenge</span>
+      <h2>Great service shouldn't rely on memory alone.</h2>
+      <p>Your team cares deeply. But without the right context, every appointment starts from scratch — and small gaps quietly cost you clients, revenue, and loyalty.</p>
+    </div>
+    <div class="problem-grid fade-up">
+      <div class="problem-card"><div class="problem-num">01</div><h3>Walking in without context</h3><p>Staff meet clients without knowing their history or preferences — making genuine personalization nearly impossible from the start.</p></div>
+      <div class="problem-card"><div class="problem-num">02</div><h3>Preferences that get forgotten</h3><p>Clients mention things once and expect them to be remembered. When they aren't, trust quietly erodes appointment by appointment.</p></div>
+      <div class="problem-card"><div class="problem-num">03</div><h3>Missed upsell moments</h3><p>Relevant recommendations go unmade because there's no system to surface them at the right moment in the visit.</p></div>
+      <div class="problem-card"><div class="problem-num">04</div><h3>Inconsistent rebooking</h3><p>Follow-up depends on who's working that day. Some clients rebook. Others quietly drift away to competitors.</p></div>
+      <div class="problem-card"><div class="problem-num">05</div><h3>Notes scattered or missing</h3><p>Post-visit context lives in personal notebooks, messaging apps, or nowhere — disconnected from the next appointment.</p></div>
+      <div class="problem-card"><div class="problem-num">06</div><h3>Quality tied to one person</h3><p>Your best provider delivers magic. But that experience shouldn't depend on one person's memory or tenure.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="label">The Solution</span>
+      <h2>Client context, ready before the visit begins.</h2>
+      <p>Client Info turns your appointment data into a clear, actionable brief — so every staff member delivers a prepared, personal experience.</p>
+    </div>
+    <div class="solution-grid">
+      <div class="sol-steps fade-up">
+        <div class="sol-step"><div class="sol-num">01</div><div><h3>Surfaces history &amp; preferences automatically</h3><p>Draws from your appointment system to build a complete picture — past services, notes, preferences, and visit patterns — without manual data entry.</p></div></div>
+        <div class="sol-step"><div class="sol-num">02</div><div><h3>Delivers a clear client brief before each visit</h3><p>Every appointment comes with a concise brief your staff can review in under a minute — with everything needed to make the visit feel personal.</p></div></div>
+        <div class="sol-step"><div class="sol-num">03</div><div><h3>Guides smarter recommendations naturally</h3><p>Upsell suggestions are surfaced based on what the client has expressed genuine interest in — not a generic product push.</p></div></div>
+        <div class="sol-step"><div class="sol-num">04</div><div><h3>Captures structured notes after the service</h3><p>Staff log what happened in a consistent format — so the next visit starts with full context, regardless of who's providing the service.</p></div></div>
+      </div>
+      <div class="fade-up stagger-2">
+        <div class="sol-mockup">
+          <div class="sol-brief-title">Client Brief · Now</div>
+          <div class="sol-brief-name">Emma Thorne</div>
+          <div class="sol-brief-meta">Lash Lift + Tint · 2:00 PM · First visit since October</div>
+          <div style="height:1px;background:var(--border);margin:14px 0;"></div>
+          <div class="sol-block"><div class="sol-block-lbl">Preferences</div><div class="sol-block-txt">Prefers the J curl. Sensitive eyes — gentle remover only. Likes to chat during service.</div></div>
+          <div class="sol-block"><div class="sol-block-lbl">From Last Visit</div><div class="sol-block-txt">Happy with lift. Asked about brow lamination in September — good time to mention it again.</div></div>
+          <div class="sol-block sol-highlight"><div class="sol-block-lbl">Suggested This Visit</div><div class="sol-block-txt">Offer brow lamination package. Good candidate for a 3-service bundle at checkout.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="label">Process</span>
+      <h2>Four steps to a more prepared team.</h2>
+      <p>Client Info connects to your existing systems and works quietly in the background — no steep learning curve, no workflow disruption.</p>
+    </div>
+    <div class="timeline fade-up">
+      <div class="tl-step"><div class="tl-dot"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8M12 8v8"/></svg></div><div class="tl-num">Step 01</div><h3>Connect your systems</h3><p>Link your appointment platform in minutes. No IT required.</p></div>
+      <div class="tl-step"><div class="tl-dot"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 3"/></svg></div><div class="tl-num">Step 02</div><h3>Brief surfaced before the visit</h3><p>Staff receive a client brief before every appointment — history, preferences, and focus points.</p></div>
+      <div class="tl-step"><div class="tl-dot"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="1.5"><path d="M12 5a7 7 0 100 14A7 7 0 0012 5z"/><path d="M12 8v4l2 2"/></svg></div><div class="tl-num">Step 03</div><h3>Deliver with confidence</h3><p>Upsell prompts and rebooking reminders available during the visit, naturally and non-intrusively.</p></div>
+      <div class="tl-step"><div class="tl-dot"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="1.5"><path d="M5 16l5-5 5 5 5-7"/></svg></div><div class="tl-num">Step 04</div><h3>Capture notes after service</h3><p>Structured post-visit notes build context that makes every future visit stronger.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:60px;"><a href="how-it-works.html" class="btn-outline">Explore the Full Process</a></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="label">Features</span>
+      <h2>Everything your team needs, nothing they don't.</h2>
+      <p>A focused set of tools built around one goal — making every client feel remembered and every visit feel considered.</p>
+    </div>
+    <div class="features-grid fade-up">
+      <div class="feat-card"><div class="feat-icon"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h7M7 16h5"/></svg></div><h3>Client Brief Card</h3><p>A concise, scannable summary of everything relevant about the client — delivered before every appointment, readable in under a minute.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><h3>Visit History &amp; Preferences</h3><p>A full picture of past services, stated preferences, and behavioral patterns — organized and searchable, not buried in notes.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="1.5"><path d="M12 3l2.7 5.5L21 9.5l-4.5 4.4 1.1 6.1L12 17l-5.6 3 1.1-6.1L3 9.5l6.3-.9z"/></svg></div><h3>Smart Upsell Suggestions</h3><p>Recommendations surfaced based on what the client has actually shown interest in — no guesswork, no generic pitches.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="1.5"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div><h3>Rebooking Prompts</h3><p>Smart reminders that prompt staff to rebook at the right moment — based on the client's usual cadence, not a generic interval.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="1.5"><path d="M4 6h16M4 10h12M4 14h8"/><path d="M18 16l2 2-5 5"/></svg></div><h3>Structured Notes</h3><p>A consistent format for post-visit notes that makes information useful and transferable — not just readable by the person who wrote them.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg width="24" height="24" fill="none" stroke="var(--blue)" stroke-width="1.5"><path d="M3 3h18M3 7h18M3 11h10"/><path d="M15 14l3 3-3 3"/></svg></div><h3>Team &amp; Owner Insights</h3><p>An owner-facing view of rebooking rates, upsell performance, and client retention — the clarity to run a tighter business.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:60px;"><a href="features.html" class="btn-outline">View All Features</a></div>
+  </div>
+</section>
+
+<!-- SHOWCASE TABS -->
+<section class="showcase">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="label">Product</span>
+      <h2>Designed to feel as good as your business looks.</h2>
+    </div>
+    <div style="text-align:center;">
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('staff',this)">Staff View</button>
+        <button class="tab" onclick="showTab('owner',this)">Owner Dashboard</button>
+        <button class="tab" onclick="showTab('notes',this)">Notes Flow</button>
+      </div>
+    </div>
+    <div class="tab-panel active" id="tab-staff">
+      <div class="showcase-frame">
+        <div class="sf-bar"><div class="sf-circle" style="background:#ff5f57;"></div><div class="sf-circle" style="background:#ffbd2e;"></div><div class="sf-circle" style="background:#28c840;"></div><div class="sf-url">clientinfo.app — Maria R. · Today's Schedule</div></div>
+        <div class="sf-body">
+          <div style="display:grid;grid-template-columns:240px 1fr;gap:18px;">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:0.6rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Today · 6 Appointments</div>
+              <div style="padding:11px 13px;background:var(--blue);border-radius:8px;"><div style="font-size:0.64rem;color:rgba(255,255,255,0.7);font-weight:500;">10:30 AM</div><div style="font-size:0.85rem;color:var(--white);margin-top:2px;">Sophia Laurent</div><div style="font-size:0.64rem;color:rgba(255,255,255,0.6);">Balayage · 2h</div></div>
+              <div style="padding:11px 13px;background:var(--white);border-radius:8px;border:1px solid var(--border);"><div style="font-size:0.64rem;color:var(--muted);">12:45 PM</div><div style="font-size:0.85rem;color:var(--charcoal);margin-top:2px;">Priya Mehta</div><div style="font-size:0.64rem;color:var(--muted);">Cut + Blowout</div></div>
+              <div style="padding:11px 13px;background:var(--white);border-radius:8px;border:1px solid var(--border);"><div style="font-size:0.64rem;color:var(--muted);">2:15 PM</div><div style="font-size:0.85rem;color:var(--charcoal);margin-top:2px;">Nadia Osei</div><div style="font-size:0.64rem;color:var(--muted);">Color Correction</div></div>
+              <div style="padding:11px 13px;background:var(--white);border-radius:8px;border:1px solid var(--border);"><div style="font-size:0.64rem;color:var(--muted);">5:30 PM</div><div style="font-size:0.85rem;color:var(--charcoal);margin-top:2px;">Claire Beaumont</div><div style="font-size:0.64rem;color:var(--muted);">Highlights · 90m</div></div>
+            </div>
+            <div style="background:var(--blue-wash);border:1px solid var(--border);border-radius:14px;padding:20px;">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+                <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue-pale),#c8d2f8);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--blue);">S</div>
+                <div><div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:500;color:var(--charcoal);">Sophia Laurent</div><div style="font-size:0.68rem;color:var(--muted);">Visit #14 · VIP · Last: 8 weeks ago</div></div>
+                <span style="margin-left:auto;background:var(--blue-pale);color:var(--blue);font-size:0.6rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px;">VIP</span>
+              </div>
+              <div style="height:1px;background:var(--border);margin:12px 0;"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+                <div style="background:var(--white);border-radius:8px;padding:11px;border:1px solid var(--border);"><div style="font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">Preferences</div><div style="font-size:0.74rem;color:var(--charcoal);line-height:1.55;">Lighter result. Sensitive scalp. Prefers ash tones. No heat above 180°.</div></div>
+                <div style="background:var(--white);border-radius:8px;padding:11px;border:1px solid var(--border);"><div style="font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">Last Visit</div><div style="font-size:0.74rem;color:var(--charcoal);line-height:1.55;">Happy with balayage, wanted 10% lighter. Loved the texture spray.</div></div>
+              </div>
+              <div style="background:var(--blue);border-radius:10px;padding:13px 15px;"><div style="font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:5px;">Suggested This Visit</div><div style="font-size:0.76rem;color:var(--white);line-height:1.55;">Olaplex No.3 take-home (asked twice). Gloss add-on — expressed interest in March. Rebook 8 weeks before she leaves.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-owner">
+      <div class="showcase-frame">
+        <div class="sf-bar"><div class="sf-circle" style="background:#ff5f57;"></div><div class="sf-circle" style="background:#ffbd2e;"></div><div class="sf-circle" style="background:#28c840;"></div><div class="sf-url">clientinfo.app — Owner Dashboard</div></div>
+        <div class="sf-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;">
+            <div style="background:var(--blue-wash);border:1px solid var(--border);border-radius:12px;padding:18px;"><div style="font-size:0.6rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Rebooking Rate</div><div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--blue);">74<span style="font-size:1.2rem;">%</span></div><div style="font-size:0.68rem;color:var(--muted);margin-top:2px;">↑ 11% vs last month</div></div>
+            <div style="background:var(--blue-wash);border:1px solid var(--border);border-radius:12px;padding:18px;"><div style="font-size:0.6rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Avg. Ticket Value</div><div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--blue);">$186</div><div style="font-size:0.68rem;color:var(--muted);margin-top:2px;">↑ 8% with upsells</div></div>
+            <div style="background:var(--blue-wash);border:1px solid var(--border);border-radius:12px;padding:18px;"><div style="font-size:0.6rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">90-Day Retention</div><div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--blue);">88<span style="font-size:1.2rem;">%</span></div><div style="font-size:0.68rem;color:var(--muted);margin-top:2px;">Highest this year</div></div>
+          </div>
+          <div style="background:var(--blue-wash);border:1px solid var(--border);border-radius:12px;padding:18px;"><div style="font-size:0.6rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">Monthly Revenue Trend</div><div style="display:flex;align-items:flex-end;gap:5px;height:60px;">${['38%','50%','45%','60%','55%','70%','75%','68%','80%','90%'].map(h=>`<div style="flex:1;border-radius:3px 3px 0 0;background:linear-gradient(to top,var(--blue),var(--blue-mid));height:${h};opacity:${h==='90%'?'1':'0.55'}"></div>`).join('')}</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-notes">
+      <div class="showcase-frame">
+        <div class="sf-bar"><div class="sf-circle" style="background:#ff5f57;"></div><div class="sf-circle" style="background:#ffbd2e;"></div><div class="sf-circle" style="background:#28c840;"></div><div class="sf-url">clientinfo.app — Post-Visit Notes</div></div>
+        <div class="sf-body" style="max-width:600px;margin:0 auto;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue-pale),#c8d2f8);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--blue);">S</div><div><div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:500;color:var(--charcoal);">Sophia Laurent</div><div style="font-size:0.68rem;color:var(--muted);">Balayage + Olaplex · Today</div></div></div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div><div style="font-size:0.6rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Result Notes</div><div style="background:var(--blue-wash);border:1px solid var(--border);border-radius:8px;padding:13px;font-size:0.8rem;color:var(--charcoal);line-height:1.6;">Balayage 10% lighter as requested. Used 7V + 9N, 30vol. Added Olaplex No.1 in-service — she loved it. Scalp reactive, used cooling spray mid-way.</div></div>
+            <div><div style="font-size:0.6rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">For Next Visit</div><div style="background:var(--blue-wash);border:1px solid var(--border);border-radius:8px;padding:13px;font-size:0.8rem;color:var(--charcoal);line-height:1.6;">Push 0.5 levels lighter on face frame. Recommend gloss add-on — she's interested. Purchased Olaplex No.3 take-home.</div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div style="background:var(--blue);border-radius:8px;padding:13px;"><div style="font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:4px;">Rebooked</div><div style="font-size:0.82rem;color:var(--white);">Aug 4th · 10:30 AM ✓</div></div><div style="background:var(--blue-dark);border-radius:8px;padding:13px;"><div style="font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:4px;">Upsell Result</div><div style="font-size:0.82rem;color:var(--white);">$42 Olaplex add-on sold</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="container">
+    <div class="benefits-inner">
+      <div class="fade-up">
+        <span class="label">Outcomes</span>
+        <h2 style="font-size:clamp(3.2rem,5vw,5.5rem);font-weight:300;margin:16px 0 0;">Results that speak for themselves.</h2>
+        <div class="benefits-list">
+          <div class="benefit-item"><div class="benefit-check"><svg width="14" height="14" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M2.5 7.5l3 3 6-6"/></svg></div><div class="benefit-txt"><h4>Every client feels remembered</h4><p>Personal service becomes a consistent standard — not a reflection of one team member's memory.</p></div></div>
+          <div class="benefit-item"><div class="benefit-check"><svg width="14" height="14" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M2.5 7.5l3 3 6-6"/></svg></div><div class="benefit-txt"><h4>Stronger upsells, less friction</h4><p>Suggestions grounded in genuine interest feel helpful, not pushy — and they convert better.</p></div></div>
+          <div class="benefit-item"><div class="benefit-check"><svg width="14" height="14" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M2.5 7.5l3 3 6-6"/></svg></div><div class="benefit-txt"><h4>Higher rebooking rates</h4><p>Timely prompts and natural rebooking conversations reduce the gap between visits and improve lifetime value.</p></div></div>
+          <div class="benefit-item"><div class="benefit-check"><svg width="14" height="14" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M2.5 7.5l3 3 6-6"/></svg></div><div class="benefit-txt"><h4>Consistent quality across your team</h4><p>Client context transfers with the appointment — so quality doesn't depend on which team member shows up.</p></div></div>
+        </div>
+      </div>
+      <div class="fade-up stagger-2">
+        <div class="stat-block"><div class="stat-big">74<span>%</span></div><div class="stat-desc">average improvement in rebooking rate among businesses using structured client context</div></div>
+        <div class="stat-pair">
+          <div class="stat-sm"><div class="stat-sm-num">3<span>×</span></div><p>more upsells converted per visit</p></div>
+          <div class="stat-sm"><div class="stat-sm-num">91<span>%</span></div><p>of staff feel more prepared</p></div>
+        </div>
+        <div class="testimonial"><p>"My team walks into every appointment like they've known the client for years. That's what Client Info gave us."</p><cite>— Owner, Ēlan Salon Studio</cite></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="audience">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="label">Who It's For</span>
+      <h2>Built for every type of service business.</h2>
+      <p>If you run appointments, you can deliver a more personal experience with Client Info.</p>
+    </div>
+    <div class="aud-grid fade-up">
+      <div class="aud-pill"><div class="aud-dot"></div>Hair Salons</div>
+      <div class="aud-pill"><div class="aud-dot"></div>Barbershops</div>
+      <div class="aud-pill"><div class="aud-dot"></div>Med Spas</div>
+      <div class="aud-pill"><div class="aud-dot"></div>Nail Studios</div>
+      <div class="aud-pill"><div class="aud-dot"></div>Day Spas</div>
+      <div class="aud-pill"><div class="aud-dot"></div>Lash &amp; Brow Studios</div>
+      <div class="aud-pill"><div class="aud-dot"></div>Wellness Studios</div>
+      <div class="aud-pill"><div class="aud-dot"></div>Esthetics Studios</div>
+      <div class="aud-pill"><div class="aud-dot"></div>Beauty Suites</div>
+      <div class="aud-pill"><div class="aud-dot"></div>Massage Therapists</div>
+      <div class="aud-pill"><div class="aud-dot"></div>Tattoo Studios</div>
+      <div class="aud-pill"><div class="aud-dot"></div>Holistic Health Practices</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" style="position:relative;">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <div class="cta-inner fade-up">
+      <div class="cta-watermark">CI</div>
+      <span class="label">Get Started</span>
+      <h2>See Client Info in action.</h2>
+      <p>Book a personal walkthrough and see how your team can deliver a more prepared, more personal experience — starting with your very next appointment.</p>
+      <div class="cta-actions">
+        <a href="demo.html" class="btn-primary">Book a Demo <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        <a href="pricing.html" class="btn-outline">View Pricing</a>
+      </div>
+      <p style="font-size:0.76rem;color:var(--muted);margin-top:20px;letter-spacing:0.02em;">✦ Start with a 14-day free trial — no credit card required</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo">Client<span style="color:var(--blue-mid);">Info</span></a><p>Client intelligence and appointment context for modern beauty and service businesses.</p></div>
+      <div class="footer-col"><h4>Product</h4><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="#">Integrations</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="#">Blog</a><a href="#">Careers</a><a href="contact.html">Contact</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Security</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 Client Info. All rights reserved.</span><span>Designed for businesses that care about their clients.</span></div>
+  </div>
+</footer>
+
+<script>
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open');}
+function showTab(id,btn){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');btn.classList.add('active');}
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+window.addEventListener('scroll',()=>{document.querySelector('nav').style.boxShadow=window.scrollY>10?'0 4px 24px rgba(27,56,184,0.1)':'none';});
+</script>
+</body>
+</html>
